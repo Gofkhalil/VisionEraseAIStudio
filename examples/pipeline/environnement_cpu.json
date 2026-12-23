@@ -1,0 +1,1 @@
+{"os": "Linux-6.18.57-x86_64-with-glibc2.41", "python": "3.12.14", "torch": "2.8.0+cpu", "torchvision": "0.23.0+cpu", "selected": "cpu", "sdpa_math": true, "deform_conv2d": true, "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers", "checkpoints_verified": true}

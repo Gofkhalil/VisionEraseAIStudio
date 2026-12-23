@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VisionErase AI Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <b class="mark">V</b>
+        <div>VisionErase <small>AI Studio</small></div>
+      </div>
+      <nav>
+        <a href="#editor">Éditeur</a><a href="#control">Reconstruction</a
+        ><a href="#results">Résultats</a>
+      </nav>
+      <span class="local"><i></i> Studio local</span>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <p class="kicker">Édition vidéo</p>
+          <h1>Suppression d’objet</h1>
+        </div>
+        <div class="add">
+          <label class="upload" for="file">＋ &nbsp;Importer un MP4</label
+          ><input id="file" type="file" accept=".mp4,video/mp4" /><button
+            id="demo"
+            class="subtle"
+          >
+            Ouvrir la démo
+          </button>
+        </div>
+      </div>
+      <div class="layout">
+        <section class="panel" id="editor">
+          <div class="panelhead">
+            <h2>Plan de travail</h2>
+            <span id="scene">Aucune vidéo</span>
+          </div>
+          <div class="viewport">
+            <video id="ingest" controls playsinline preload="auto" hidden aria-label="Aperçu de la vidéo importée"></video>
+            <img id="importPoster" alt="Première image de la vidéo importée" hidden />
+            <div id="empty">
+              <strong>Choisis une vidéo pour commencer</strong>
+              <p>Tu pourras sélectionner l’objet directement sur l’image.</p>
+            </div>
+            <canvas
+              id="canvas"
+              hidden
+              aria-label="Sélection de l’objet sur la vidéo"
+            ></canvas>
+          </div>
+          <div class="import-status" id="importStatus" hidden role="status">
+            <span id="importText"></span>
+            <button id="retryImport" hidden>Reprendre la préparation</button>
+          </div>
+          <p id="error" role="alert" hidden></p>
+          <div class="timeline">
+            <button id="prev" title="Image précédente">‹</button
+            ><input
+              type="range"
+              aria-label="Image de référence"
+              id="frame"
+              min="0"
+              max="0"
+              value="0"
+            /><button id="next" title="Image suivante">›</button
+            ><output id="position">0 / 0</output>
+          </div>
+          <div class="tools">
+            <fieldset>
+              <legend>Sélection</legend>
+              <div class="choices">
+                <label
+                  ><input name="tool" type="radio" value="pos" checked />＋
+                  Objet</label
+                ><label
+                  ><input name="tool" type="radio" value="neg" />− Fond</label
+                ><label
+                  ><input name="tool" type="radio" value="paint" />Pinceau
+                  +</label
+                ><label
+                  ><input name="tool" type="radio" value="erase" />Pinceau
+                  −</label
+                >
+              </div>
+            </fieldset>
+            <label class="radius"
+              >Contour SAM
+              <select id="contour">
+                <option value="auto">Automatique</option>
+                <option value="large">Objet entier · plus large</option>
+                <option value="small">Détail · plus petit</option>
+              </select></label
+            >
+            <label class="radius"
+              >Rayon
+              <input id="radius" type="number" value="6" min="1" max="64" />
+              px</label
+            >
+          </div>
+          <div class="preprocessing">
+            <label>Prétraitement avant SAM 2.1
+              <select id="preprocessing">
+                <option value="none">Aucun · image originale</option>
+                <option value="gaussian">Filtre gaussien</option>
+                <option value="median">Filtre médian</option>
+                <option value="bilateral">Filtre bilatéral</option>
+                <option value="clahe">CLAHE · contraste local</option>
+              </select>
+            </label>
+            <label class="filter-preview"><input type="checkbox" id="showFiltered" checked /> Afficher l’image filtrée</label>
+            <small id="preprocessingHelp" aria-live="polite">Appliqué à la sélection et au suivi SAM. La reconstruction conserve les images de la source.</small>
+          </div>
+          <div class="actions">
+            <button id="undo">Annuler le dernier geste</button
+            ><button id="clear">Effacer les clics</button
+            ><label
+              ><input type="checkbox" id="append" /> Ajouter au masque
+              existant</label
+            ><label><input type="checkbox" id="absent" /> Objet occulté</label>
+          </div>
+          <div class="actions lower">
+            <button id="seg" class="primary">Calculer le masque</button
+            ><button id="track">Propager le suivi</button
+            ><button id="accept">Valider le suivi</button>
+          </div>
+          <div class="details">
+            <span id="anchors">Images clés · —</span
+            ><span id="warnings">Images à vérifier · —</span>
+          </div>
+        </section>
+        <aside class="panel" id="control">
+          <div class="panelhead"><h2>Reconstruction</h2></div>
+          <div class="settings">
+            <label
+              >Moteur<select id="engine">
+                <option value="propainter">ProPainter · neuronal</option>
+                <option value="propainter_finetuned">ProPainter · fine-tuning DAVIS (expérimental)</option>
+                <option value="reference">Fond de référence · plan fixe</option>
+                <option value="neighbors">Voisins alignés · classique</option>
+              </select></label
+            >
+            <label id="referenceWrap" hidden>Image de fond sans sujet ni ombre
+              <input id="referenceFrame" type="number" min="1" step="1" placeholder="N° dans la timeline" />
+            </label>
+            <label id="profileWrap"
+              >Profil<select id="mode">
+                <option value="fast">Rapide</option>
+                <option value="quality">Haute qualité</option>
+                <option value="quality_extended">Haute qualité · contexte étendu</option>
+              </select></label
+            >
+            <label
+              >Traitement du masque<select id="method">
+                <option value="raw">Masque original</option>
+                <option value="fixed">Dilatation fixe</option>
+                <option value="adaptive">Adaptatif et temporel</option>
+              </select></label
+            >
+            <div class="pair">
+              <label id="fixedWrap" hidden
+                >Rayon fixe (px)<input
+                  id="fixed"
+                  type="number"
+                  min="0"
+                  max="12"
+                  value="3" /></label
+              ><label id="maxWrap" hidden
+                >Rayon max. (px)<input
+                  id="radiusMax"
+                  type="number"
+                  min="0"
+                  max="12"
+                  value="5" /></label
+              ><label
+                >Érosion (px)<input
+                  type="number"
+                  id="erosion"
+                  min="0"
+                  max="4"
+                  value="0"
+              /></label>
+            </div>
+            <label
+              >Résolution de sortie<select id="size">
+                <option value="native">Résolution d’origine</option>
+                <option value="work">Résolution de travail</option>
+              </select></label
+            ><label class="check"
+              ><input type="checkbox" id="refine" /> Appliquer le raffineur
+              DAVIS</label
+            >
+            <button id="preview" type="button">
+              Prévisualiser les masques
+            </button>
+            <button id="render" class="primary wide">
+              Reconstruire la vidéo
+            </button>
+            <div class="status">
+              <strong id="task">En attente d’une vidéo</strong
+              ><progress id="progress" value="0" max="1"></progress
+              ><small id="counts"></small
+              ><button id="cancel" hidden>Annuler la tâche</button>
+            </div>
+            <small id="gpu">Lecture du GPU…</small>
+          </div>
+        </aside>
+      </div>
+      <section class="panel results" id="results">
+        <div class="panelhead">
+          <h2>Comparaison</h2>
+          <a class="download" id="download" hidden>Télécharger le MP4 ↓</a>
+        </div>
+        <div class="videos">
+          <figure>
+            <figcaption>Vidéo originale</figcaption>
+            <video
+              id="original"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
+          </figure>
+          <figure>
+            <figcaption>Vidéo reconstruite</figcaption>
+            <video
+              id="output"
+              controls
+              playsinline
+              muted
+              preload="metadata"
+            ></video>
+          </figure>
+        </div>
+        <div class="actions">
+          <button id="sync">Lire les deux vidéos</button
+          ><label
+            ><input id="finalMask" type="checkbox" /> Afficher le masque de
+            reconstruction dans l’éditeur</label
+          >
+        </div>
+        <div id="metrics" class="details">
+          Les mesures apparaîtront après le traitement.
+        </div>
+      </section>
+    </main>
+    <script src="/studio.js" defer></script>
+  </body>
+</html>

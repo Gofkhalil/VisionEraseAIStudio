@@ -1,0 +1,32 @@
+{
+  "fast": {
+    "long_edge": 432,
+    "core": 6,
+    "halo": 2,
+    "raft_iters": 8,
+    "neighbors": 2,
+    "pixel_budget": 124416
+  },
+  "quality": {
+    "long_edge": 864,
+    "core": 8,
+    "halo": 4,
+    "raft_iters": 16,
+    "neighbors": 4,
+    "pixel_budget": 414720
+},
+  "quality_extended": {
+    "long_edge": 864,
+    "core": 8,
+    "halo": 8,
+    "raft_iters": 16,
+    "neighbors": 4,
+    "pixel_budget": 414720
+  },
+  "sam_window": 8,
+  "gpu_budget_gib": 8.0,
+  "gpu_headroom_gib": 2.0,
+  "max_pixels": 8847360,
+  "max_frames": 18000,
+  "max_upload_mib": 2048
+}

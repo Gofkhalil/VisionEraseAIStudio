@@ -1,0 +1,41 @@
+{
+  "sam": {
+    "repo": "facebookresearch/sam2",
+    "commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "roots": [
+      "sam2"
+    ],
+    "source_sha256": "6619be3da8ea5d8259b991756b8a999880611a5361047ee50b5755b6adf7b1db"
+  },
+  "pro": {
+    "repo": "sczhou/ProPainter",
+    "commit": "326782529a63d997cab80ab21439b92ed422b3d3",
+    "roots": [
+      "model",
+      "RAFT"
+    ],
+    "source_sha256": "55e64626b884a6902ca4358822020e3170aa6eb9332a09d8e6a6c655c65771b9"
+  },
+  "checkpoints": {
+    "sam2.1_hiera_small.pt": [
+      "https://huggingface.co/facebook/sam2.1-hiera-small/resolve/ee5bba1d82bb8749febdf90f45e84b687142ba03/sam2.1_hiera_small.pt",
+      "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38"
+    ],
+    "ProPainter.pth": [
+      "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/ProPainter.pth",
+      "12c070c4b48f374c91d8a2a17851140b85c159621080989f9e191bbc18bd6591"
+    ],
+    "raft-things.pth": [
+      "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/raft-things.pth",
+      "fcfa4125d6418f4de95d84aec20a3c5f4e205101715a79f193243c186ac9a7e1"
+    ],
+    "recurrent_flow_completion.pth": [
+      "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/recurrent_flow_completion.pth",
+      "22939a1a7900da878dbe1ccd011d646b1bfb30b8290039d8ff0e0c2fefbfd283"
+    ]
+  },
+  "lpips_alexnet": [
+    "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+    "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+  ]
+}

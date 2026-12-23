@@ -1,0 +1,23 @@
+{
+  "browser": "158.0.8127.88",
+  "mode": "quality",
+  "engine": "propainter",
+  "media": [
+    {
+      "id": "original",
+      "width": 192,
+      "duration": 0.75,
+      "ready": 4,
+      "error": null
+    },
+    {
+      "id": "output",
+      "width": 192,
+      "duration": 0.75,
+      "ready": 4,
+      "error": null
+    }
+  ],
+  "js_errors": [],
+  "preview_before_render": true
+}

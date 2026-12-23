@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+assets/
+outputs/*
+!outputs/.gitkeep
+data/*
+!data/.gitkeep
+
+# Fichiers locaux et temporaires
+tmp/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.pytest_cache/
+.vscode/
+*.log
+Thumbs.db
+
+# Conserver uniquement les livrables finaux
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/VisionErase_Rapport_Integral.pdf
+!/output/pdf/VisionErase_Overleaf_Integral.zip
+!/output/pdf/VisionErase_Guide_Oral.pdf
+!/output/soutenance/
+/output/soutenance/*
+!/output/soutenance/Version_Integrale/
+/output/soutenance/Version_Integrale/*
+!/output/soutenance/Version_Integrale/VisionErase_3D_Integrale.html
+!/output/soutenance/Version_Integrale/VisionErase_Soutenance_3D.pptx
