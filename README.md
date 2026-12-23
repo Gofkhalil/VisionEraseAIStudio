@@ -4,6 +4,21 @@
 
 Un MP4, un clic positif, puis un masque que l’on peut revoir image par image. Le studio associe SAM 2.1 Small au suivi bidirectionnel, ProPainter à la reconstruction et un petit réseau entraîné sur DAVIS au raffinement optionnel. L’interface, le stockage et les calculs restent sur la machine. Une connexion Internet sert à installer les logiciels et les poids.
 
+## Livrables de soutenance
+
+**Rafik Mohamed Khalil et Ilias Farah** · 5IASDR G4
+
+- [Rapport du projet (PDF)](output/pdf/VisionErase_Rapport_Integral.pdf)
+- [Présentation de soutenance (PowerPoint)](output/soutenance/Version_Integrale/VisionErase_Soutenance_3D.pptx)
+
+## Architecture du système
+
+![Architecture de VisionErase AI Studio reliant le navigateur, FastAPI, le stockage local, les modèles et l’export vidéo](docs/architecture.svg)
+
+FastAPI enregistre la vidéo et les corrections de l’utilisateur dans une session locale. SAM 2.1 suit l’objet à partir des clics. Le traitement du masque délimite ensuite la zone à reconstruire. Selon la scène, le studio utilise ProPainter, les images voisines alignées ou un fond de référence. PyAV et FFmpeg assurent l’export et le contrôle de la chronologie.
+
+[Consulter l’architecture détaillée](docs/architecture.md)
+
 ## Démarrer sous Windows 11
 
 Prévoir Python **3.12 x64**, PowerShell, le pilote NVIDIA de la RTX, FFmpeg et FFprobe accessibles dans le PATH. Le studio utilise libx264. La version FFmpeg exécutée pendant les essais est 7.1.5. Le précontrôle teste aussi la présence de l’encodeur. Pour installer FFmpeg si nécessaire, utiliser `winget install --id Gyan.FFmpeg -e` puis rouvrir le terminal. Décompresser entièrement le ZIP dans un répertoire de travail, par exemple `D:\projects\VisionEraseAIStudio`.
