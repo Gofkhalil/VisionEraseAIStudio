@@ -24,7 +24,7 @@ Thumbs.db
 /output/*
 !/output/pdf/
 /output/pdf/*
-!/output/pdf/VisionErase_Rapport_Integral.pdf
+!/output/pdf/Rapport_projet_Rafik Mohamed Khalil et Ilias Farah_5IASDR G4.pdf
 !/output/pdf/VisionErase_Overleaf_Integral.zip
 !/output/pdf/VisionErase_Guide_Oral.pdf
 !/output/soutenance/
@@ -32,4 +32,4 @@ Thumbs.db
 !/output/soutenance/Version_Integrale/
 /output/soutenance/Version_Integrale/*
 !/output/soutenance/Version_Integrale/VisionErase_3D_Integrale.html
-!/output/soutenance/Version_Integrale/VisionErase_Soutenance_3D.pptx
+!/output/soutenance/Version_Integrale/Presentation_projet_Rafik Mohamed Khalil et Ilias Farah_5IASDR G4.pptx
