@@ -12,7 +12,7 @@ Un MP4, un clic positif, puis un masque que l’on peut revoir image par image. 
 - [Presentation_projet_Rafik Mohamed Khalil et Ilias Farah_5IASDR G4.pptx](output/soutenance/Version_Integrale/Presentation_projet_Rafik%20Mohamed%20Khalil%20et%20Ilias%20Farah_5IASDR%20G4.pptx)
 - [Présentation HTML interactive](output/soutenance/Version_Integrale/VisionErase_3D_Integrale.html)
 
-Les deux présentations contiennent 25 diapositives.
+Chaque présentation contient 33 diapositives, dont 8 transitions qui introduisent les parties du plan.
 
 ## Architecture du système
 
